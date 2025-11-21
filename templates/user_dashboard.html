@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard - Galaxy Geeks</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+        }
+
+        .navbar h1 {
+            font-size: 24px;
+        }
+
+        .navbar h1 i {
+            color: #ffd700;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logout-btn {
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid white;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: white;
+            color: #667eea;
+        }
+
+        .container {
+            padding: 50px 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .welcome {
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+        }
+
+        .welcome h2 {
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .stat-card i {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card.total i {
+            color: #3498db;
+        }
+
+        .stat-card.occupied i {
+            color: #e74c3c;
+        }
+
+        .stat-card.available i {
+            color: #2ecc71;
+        }
+
+        .stat-card h3 {
+            font-size: 48px;
+            margin: 15px 0;
+            color: #333;
+        }
+
+        .stat-card p {
+            color: #666;
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        .info-box {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .info-box h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 24px;
+        }
+
+        .info-box p {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+            animation: pulse 2s infinite;
+        }
+
+        .status-indicator.active {
+            background: #2ecc71;
+        }
+
+        .status-indicator.inactive {
+            background: #e74c3c;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        .last-updated {
+            text-align: center;
+            color: white;
+            margin-top: 30px;
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            .welcome h2 {
+                font-size: 32px;
+            }
+
+            .stat-card h3 {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <h1><i class="fas fa-user"></i> User Dashboard</h1>
+        <div class="user-info">
+            <span>Welcome, {{ name }}!</span>
+            <button class="logout-btn" onclick="window.location.href='/logout'">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="welcome">
+            <h2>Parking Availability</h2>
+            <p>Real-time parking space information</p>
+        </div>
+
+        <div class="stats-container">
+            <div class="stat-card total">
+                <i class="fas fa-parking"></i>
+                <h3 id="total-spaces">--</h3>
+                <p>Total Parking Spaces</p>
+            </div>
+            <div class="stat-card occupied">
+                <i class="fas fa-car"></i>
+                <h3 id="occupied-spaces">--</h3>
+                <p>Occupied Spaces</p>
+            </div>
+            <div class="stat-card available">
+                <i class="fas fa-check-circle"></i>
+                <h3 id="available-spaces">--</h3>
+                <p>Available Spaces</p>
+            </div>
+        </div>
+
+        <div class="info-box">
+            <h3>
+                <span class="status-indicator" id="statusIndicator"></span>
+                System Status
+            </h3>
+            <p id="statusText">Checking system status...</p>
+            <p><i class="fas fa-info-circle"></i> The parking data is updated in real-time by the admin system.</p>
+            <p><i class="fas fa-clock"></i> Data refreshes every second to provide you with the most accurate information.</p>
+        </div>
+
+        <div class="last-updated">
+            <i class="fas fa-sync-alt"></i> Last updated: <span id="lastUpdated">Never</span>
+        </div>
+    </div>
+
+    <script>
+        let updateInterval;
+
+        async function updateParkingData() {
+            try {
+                const response = await fetch('/parking-data');
+                const data = await response.json();
+
+                // Update stats
+                document.getElementById('total-spaces').textContent = data.total_spaces || '0';
+                document.getElementById('occupied-spaces').textContent = data.occupied || '0';
+                document.getElementById('available-spaces').textContent = data.available || '0';
+
+                // Update status
+                const statusIndicator = document.getElementById('statusIndicator');
+                const statusText = document.getElementById('statusText');
+                
+                if (data.total_spaces > 0 && data.last_updated) {
+                    statusIndicator.className = 'status-indicator active';
+                    statusText.textContent = 'System is active and monitoring parking spaces.';
+                } else {
+                    statusIndicator.className = 'status-indicator inactive';
+                    statusText.textContent = 'System is inactive. Waiting for admin to start video feed.';
+                }
+
+                // Update last updated time
+                if (data.last_updated) {
+                    const date = new Date(data.last_updated * 1000);
+                    document.getElementById('lastUpdated').textContent = date.toLocaleTimeString();
+                } else {
+                    document.getElementById('lastUpdated').textContent = 'Never';
+                }
+
+            } catch (error) {
+                console.error('Error fetching parking data:', error);
+                document.getElementById('statusIndicator').className = 'status-indicator inactive';
+                document.getElementById('statusText').textContent = 'Error connecting to server.';
+                // Reset to 0 on error
+                document.getElementById('total-spaces').textContent = '0';
+                document.getElementById('occupied-spaces').textContent = '0';
+                document.getElementById('available-spaces').textContent = '0';
+            }
+        }
+
+        // Update data every second
+        updateParkingData();
+        updateInterval = setInterval(updateParkingData, 1000);
+    </script>
+</body>
+</html>

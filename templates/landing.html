@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galaxy Geeks - Smart Parking Solution</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            background: linear-gradient(45deg, #fff, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .login-btn {
+            padding: 12px 30px;
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            color: #333;
+            border: none;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .login-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 50px 50px;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 56px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero-text p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .hero-image {
+            text-align: center;
+        }
+
+        .hero-image i {
+            font-size: 300px;
+            opacity: 0.8;
+        }
+
+        .problem-solution {
+            padding: 80px 50px;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 42px;
+            margin-bottom: 50px;
+        }
+
+        .cards {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card i {
+            font-size: 60px;
+            margin-bottom: 20px;
+            color: #ffd700;
+        }
+
+        .card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .about {
+            padding: 80px 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            font-size: 18px;
+            line-height: 1.8;
+            opacity: 0.9;
+            margin-bottom: 15px;
+        }
+
+        .features {
+            list-style: none;
+            margin-top: 30px;
+        }
+
+        .features li {
+            padding: 10px 0;
+            font-size: 18px;
+        }
+
+        .features li i {
+            color: #ffd700;
+            margin-right: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .hero-content, .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-text h1 {
+                font-size: 36px;
+            }
+
+            .navbar {
+                padding: 15px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-rocket"></i> Galaxy Geeks
+        </div>
+        <button class="login-btn" onclick="window.location.href='/auth'">
+            <i class="fas fa-sign-in-alt"></i> Login
+        </button>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Smart Parking Made Simple</h1>
+                <p>Revolutionizing parking management with AI-powered real-time detection and tracking. Say goodbye to parking hassles!</p>
+            </div>
+            <div class="hero-image">
+                <i class="fas fa-parking"></i>
+            </div>
+        </div>
+    </section>
+
+    <section class="problem-solution">
+        <h2 class="section-title">The Problem & Our Solution</h2>
+        <div class="cards">
+            <div class="card">
+                <i class="fas fa-exclamation-triangle"></i>
+                <h3>The Problem</h3>
+                <p>Finding parking spaces is time-consuming and frustrating. Traditional systems lack real-time updates, leading to congestion and wasted time.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-lightbulb"></i>
+                <h3>Our Solution</h3>
+                <p>AI-powered smart parking system using YOLOv11 and SORT tracking to provide real-time parking availability with 95%+ accuracy.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-chart-line"></i>
+                <h3>The Impact</h3>
+                <p>Reduce search time by 70%, decrease congestion, and improve user experience with instant parking availability updates.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="about">
+        <div class="about-content">
+            <div class="about-text">
+                <h2>About Galaxy Geeks</h2>
+                <p>We are a team of passionate developers and AI enthusiasts dedicated to solving real-world problems with cutting-edge technology.</p>
+                <p>Our smart parking solution combines computer vision, deep learning, and real-time processing to create an intelligent parking management system.</p>
+                <ul class="features">
+                    <li><i class="fas fa-check-circle"></i> Real-time vehicle detection</li>
+                    <li><i class="fas fa-check-circle"></i> Multi-object tracking</li>
+                    <li><i class="fas fa-check-circle"></i> Live parking statistics</li>
+                    <li><i class="fas fa-check-circle"></i> Admin & User dashboards</li>
+                    <li><i class="fas fa-check-circle"></i> Secure authentication</li>
+                </ul>
+            </div>
+            <div class="hero-image">
+                <i class="fas fa-brain"></i>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

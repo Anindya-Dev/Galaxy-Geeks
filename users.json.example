@@ -1,0 +1,6 @@
+{
+    "demo@example.com": {
+        "name": "Demo User",
+        "password": "scrypt:32768:8:1$EXAMPLE_HASH_HERE"
+    }
+}
