@@ -143,8 +143,8 @@ Open browser: http://127.0.0.1:5000
 1. Open new tab: http://127.0.0.1:5000
 2. Click "Login"
 3. Use demo credentials:
-   - Email: `anindyaholycross@gmail.com`
-   - Password: `Anindya2246L`
+   - Email: `cytos@gmail.com`
+   - Password: `cytos123`
 4. View real-time statistics
 
 ---
